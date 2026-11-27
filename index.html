@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TourCompanion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <div><b>TourCompanion</b><small>Планирование путешествий</small></div>
+      <span class="version" id="version"></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <nav>
+      <button class="active" data-tab="overview">Обзор</button>
+      <button data-tab="trips">Поездки</button>
+      <button data-tab="stops">Маршрут</button>
+      <button data-tab="backup">Резервные копии</button>
+    </nav>
+    <section id="overview">
+      <h1>План путешествий</h1>
+      <p class="muted">Учебные данные. Общий список поездок и запланированных посещений.</p>
+      <div class="stats">
+        <article>Количество поездок<strong id="count"></strong></article>
+        <article>Общий бюджет<strong id="budget"></strong></article>
+        <article>Запланированные пункты<strong id="planned"></strong></article>
+      </div>
+      <h2>Список поездок</h2>
+      <table><thead><tr><th>Код</th><th>Название</th><th>Город</th><th>Бюджет, руб.</th></tr></thead><tbody id="summary"></tbody></table>
+    </section>
+    <section id="trips" hidden>
+      <h1>Поездки</h1>
+      <p class="muted">Добавление поездки с указанием названия, города и планового бюджета.</p>
+      <table><thead><tr><th>Код</th><th>Название</th><th>Город</th><th>Бюджет, руб.</th></tr></thead><tbody id="tripRows"></tbody></table>
+      <form id="tripForm">
+        <label>Название<input name="name" required maxlength="80" placeholder="Выходные"></label>
+        <label>Город<input name="city" required maxlength="80" placeholder="Тверь"></label>
+        <label>Бюджет, руб.<input name="budget" required inputmode="decimal" placeholder="7500"></label>
+        <button type="submit">Добавить поездку</button>
+      </form>
+      <p id="tripMsg" role="status"></p>
+    </section>
+    <section id="stops" hidden>
+      <h1>Маршрут</h1>
+      <p class="muted">Места для посещения, даты и текущий статус.</p>
+      
+      <div style="overflow-x:auto"><table><thead><tr><th>Код</th><th>Поездка</th><th>Место</th><th>Дата</th><th>Статус</th><th>Действие</th></tr></thead><tbody id="stopRows"></tbody></table></div>
+      <form id="stopForm">
+        <label>Поездка<select name="trip" id="tripSelect" required></select></label>
+        <label>Место<input name="place" required maxlength="80" placeholder="Название места"></label>
+        <label>Дата<input name="date" type="date" required></label>
+        <button type="submit">Добавить пункт</button>
+      </form>
+      <p id="stopMsg" role="status"></p>
+    </section>
+    <section id="backup" hidden>
+      <h1>Резервные копии</h1>
+      <p class="muted">Резервная копия содержит список поездок и пунктов маршрута.</p>
+      <div class="panel">
+        <button id="export" type="button">Скачать копию</button>
+        <label>Восстановить данные из файла<input type="file" id="import" accept=".json,application/json"></label>
+        <p id="backupCount"></p>
+        <p id="backupMsg" role="status"></p>
+      </div>
+      <p class="note">Перед восстановлением сохраните текущую копию. Если файл не прошёл проверку, данные не изменяются.</p>
+    </section>
+    <footer id="mode"></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
