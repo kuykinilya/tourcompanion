@@ -46,7 +46,7 @@
     <section id="stops" hidden>
       <h1>Маршрут</h1>
       <p class="muted">Места для посещения, даты и текущий статус.</p>
-      
+      <label style="max-width:230px;margin-bottom:12px">Показать пункты<select id="filter"><option value="">Все статусы</option><option value="Запланирован">Запланированные</option><option value="Посещён">Посещённые</option></select></label>
       <div style="overflow-x:auto"><table><thead><tr><th>Код</th><th>Поездка</th><th>Место</th><th>Дата</th><th>Статус</th><th>Действие</th></tr></thead><tbody id="stopRows"></tbody></table></div>
       <form id="stopForm">
         <label>Поездка<select name="trip" id="tripSelect" required></select></label>

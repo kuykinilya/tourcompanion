@@ -1,6 +1,6 @@
 "use strict";
-const VERSION = "1.0.0";
-const HAS_FILTER = false;
+const VERSION = "1.0.1";
+const HAS_FILTER = true;
 const STORAGE_KEY = "tourcompanion-data-v1";
 const demoMode = new URLSearchParams(location.search).get("demo") === "1";
 
@@ -35,7 +35,7 @@ function checkBudget(value) {
   }
   const source = String(value).trim().replace(",", ".");
   const number = Number(source);
-  if (!/^\d+(\.\d{1,2})?$/.test(source) || !Number.isFinite(number) || number < 0 || number > 100000000) {
+  if (!/^\d+(\.\d{1,2})?$/.test(source) || !Number.isFinite(number) || number <= 0 || number > 100000000) {
     throw new Error("Бюджет должен быть больше нуля и не превышать 100 000 000 руб.");
   }
   return number;
